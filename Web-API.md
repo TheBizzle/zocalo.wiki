@@ -1,14 +1,14 @@
 **Contents of this page are subject to change.**
 
-### /echo
+### /echo/{{param}}
 
   * **Method**: POST
   * **Parameters**:
-    * `data`: The value to be echoed
+    * `param`: The name of the parameter in this request that you want to have echoed
   * **Response Type**: `text/plain`
-  * **Description**: Responds with the value of the request's `data` parameter
+  * **Description**: Responds with the value of the parameter in the request whose name matches the value of `param`
   * **Error Conditions**:
-    * No `data` parameter found (HTTP 400)
+    * There is no parameter whose name matches the value of `param` (HTTP 422)
 
 ### /new-session
 
