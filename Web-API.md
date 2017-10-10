@@ -18,6 +18,19 @@
   * **Description**: Automatically generates a semi-random name (of form `{{adjective}} {{animal}}`) for a session.  Starts a session with the generated name and responds with that name.
   * **Error Conditions**: None
 
+### /file-uploads
+
+  * **Method**: POST
+  * **Parameters**:
+    * `session-id` (*required*): The name of the session that the item should be uploaded into (as received after POSTing to `/new-session`)
+    * `image` (*required*): A base64-encoded image for the item
+    * `metadata`: Lightweight data
+    * `data` (*required*): Heavyweight data **as a file, optionally GZipped**
+  * **Response Type**: `text/plain`
+  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  Differs from `/uploads` only in that the `data` is a file
+  * **Error Conditions**:
+    * A required parameter is missing (HTTP 422)
+
 ### /uploads
 
   * **Method**: POST
