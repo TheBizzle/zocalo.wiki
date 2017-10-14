@@ -23,11 +23,11 @@
   * **Method**: POST
   * **Parameters**:
     * `session-id` (*required*): The name of the session that the item should be uploaded into (as received after POSTing to `/new-session`)
-    * `image` (*required*): A base64-encoded image for the item
+    * `image` (*required*): A base64-encoded image for the item **as a file, optionally GZipped**
     * `metadata`: Lightweight data
     * `data` (*required*): Heavyweight data **as a file, optionally GZipped**
   * **Response Type**: `text/plain`
-  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  Differs from `/uploads` only in that the `data` is a file
+  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  Differs from `/uploads` only in that the `data` and `image` are files
   * **Error Conditions**:
     * A required parameter is missing (HTTP 422)
 
