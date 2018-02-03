@@ -1,5 +1,3 @@
-**Contents of this page are subject to change.**
-
 ### /echo/{{param}}
 
   * **Method**: POST
