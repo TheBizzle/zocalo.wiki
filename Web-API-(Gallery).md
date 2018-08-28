@@ -1,3 +1,5 @@
+**All API methods expect to receive the parameters as content type `application/x-www-form-urlencoded`.**
+
 ### /echo/{{param}}
 
   * **Method**: POST
