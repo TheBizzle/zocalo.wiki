@@ -77,7 +77,7 @@
   * **Description**: Returns a JSON array of the comments, where each comment has the form: `{ uuid: <string of a UUID>, comment: <string>, author: <string>, parent: <string|undefined>, time: <number of POSIX time milliseconds> }`.
   * **Error Conditions**: None
 
-### /names/:session-id
+### /names/{{session-id}}
 
   * **Method**: GET
   * **Parameters**:
