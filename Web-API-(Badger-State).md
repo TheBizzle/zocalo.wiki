@@ -34,7 +34,21 @@
     * `bucket-id` is missing or an invalid UUID (HTTP 422)
     * `data` is missing or empty (HTTP 422)
 
-### /badgerstate/data/{{group-id}}/{{bucket-id}}/{{n}}
+### /badgerstate/data/{{group-id}}/{{bucket-id}}/{{timestamp}}
+
+  * **Method**: GET
+  * **Parameters**:
+    * `group-id`: The identifier of the class/group associated with the bucket
+    * `bucket-id`: The identifier (UUID) of the bucket itself, as returned by `/badgerstate/join`
+    * `timestamp`: The POSIX timestamp (in microseconds) that all returned results must be newer than
+  * **Response Type**: `application/json`
+  * **Description**: Responds with a JSON array of all data that was uploaded to the bucket after `timestamp`.  The values in the JSON array are JSON objects of the form `{ "value": <string>, "timestamp": <number> }`.
+  * **Error Conditions**:
+    * `group-id` is missing or empty (HTTP 422)
+    * `bucket-id` is missing or an invalid UUID (HTTP 422)
+    * `timestamp` is missing or an invalid number (HTTP 422)
+
+### /badgerstate/n-data/{{group-id}}/{{bucket-id}}/{{n}}
 
   * **Method**: GET
   * **Parameters**:
