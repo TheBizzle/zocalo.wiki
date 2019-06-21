@@ -64,7 +64,7 @@
 
 ### /badgerstate/signal/{{group-id}}/{{bucket-id}}
 
-  * **Method**: POST
+  * **Method**: GET
   * **Parameters**:
     * `group-id`: The identifier of the class/group associated with the bucket
     * `bucket-id`: The identifier (UUID) of the bucket itself, as returned by `/badgerstate/join`
