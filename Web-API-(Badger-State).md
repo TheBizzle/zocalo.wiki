@@ -28,7 +28,7 @@
     * `bucket-id`: The identifier (UUID) of the bucket itself, as returned by `/badgerstate/join`
     * `data`: The arbitrary data to be stored
   * **Response Type**: `text/plain`
-  * **Description**: Stores the data on the server for future retrieval.  Responds with the POSIX timestamp for when the data was added to the database.
+  * **Description**: Stores the data on the server for future retrieval.  Responds with the POSIX timestamp (in microseconds) for when the data was added to the database.
   * **Error Conditions**:
     * `group-id` is missing or empty (HTTP 422)
     * `bucket-id` is missing or an invalid UUID (HTTP 422)
@@ -56,7 +56,7 @@
     * `bucket-id`: The identifier (UUID) of the bucket itself, as returned by `/badgerstate/join`
     * `signal`: The arbitrary signal to be stored
   * **Response Type**: `text/plain`
-  * **Description**: Stores the data on the server for future retrieval.  Unlike with `/badgerstate/data`, each bucket has at most one signal.  Responds with the POSIX timestamp for when the data was added to the database.
+  * **Description**: Stores the data on the server for future retrieval.  Unlike with `/badgerstate/data`, each bucket has at most one signal.  Responds with the POSIX timestamp (in microseconds) for when the data was added to the database.
   * **Error Conditions**:
     * `group-id` is missing or empty (HTTP 422)
     * `bucket-id` is missing or an invalid UUID (HTTP 422)
