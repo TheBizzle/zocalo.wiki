@@ -1,5 +1,3 @@
-**All API methods expect to receive the parameters as content type `application/x-www-form-urlencoded`.**
-
 ### /echo/{{param}}
 
   * **Method**: POST
@@ -18,16 +16,25 @@
   * **Description**: Automatically generates a semi-random name (of form `{{adjective}} {{animal}}`) for a session.  Starts a session with the generated name and responds with that name.
   * **Error Conditions**: None
 
+### /uploader-token
+
+  * **Method**: GET
+  * **Parameters**: None
+  * **Response Type**: `text/plain`
+  * **Description**: Responds with a UUID that can be used as an identifying token in future requests.
+  * **Error Conditions**: None
+
 ### /file-uploads
 
   * **Method**: POST
   * **Parameters**:
     * `session-id` (*required*): The name of the session that the item should be uploaded into (as received after POSTing to `/new-session`)
     * `image` (*required*): A base64-encoded image for the item **as a file, optionally GZipped**
+    * `token`: A string that should uniquely identify the client and get correlated with their submissions
     * `metadata`: Lightweight data
     * `data` (*required*): Heavyweight data **as a file, optionally GZipped**
   * **Response Type**: `text/plain`
-  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  Differs from `/uploads` only in that the `data` and `image` are files
+  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  Differs from `/uploads` only in that the `data` and `image` are files.  If no token (or only a blank token) is provided, certain operations will be unavailable for the uploaded work (e.g. suppression).
   * **Error Conditions**:
     * A required parameter is missing (HTTP 422)
 
@@ -37,10 +44,11 @@
   * **Parameters**:
     * `session-id` (*required*): The name of the session that the item should be uploaded into (as received after POSTing to `/new-session`)
     * `image` (*required*): A base64-encoded image for the item
+    * `token`: A string that should uniquely identify the client and get correlated with their submissions
     * `metadata`: Lightweight data
     * `data` (*required*): Heavyweight data
   * **Response Type**: `text/plain`
-  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.
+  * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  If no token (or only a blank token) is provided, certain operations will be unavailable for the uploaded work (e.g. suppression).
   * **Error Conditions**:
     * A required parameter is missing (HTTP 422)
 
@@ -54,6 +62,20 @@
   * **Description**: Returns the value that was supplied for `data` when `/uploads` was POSTed to.
   * **Error Conditions**:
     * No item with name `{{item-id}}` is stored in the session `{{session-id}}` (HTTP 404)
+
+### /uploads/{{session-id}}/{{item-id}}/{{token}}
+
+  * **Method**: DELETE
+  * **Parameters**:
+    * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
+    * `item-id`: The name of the item to be retrieved (as received after POSTing to `/uploads`)
+    * `token`: A string identifying the client as the owner of the item in question
+  * **Response Type**: `text/plain`
+  * **Description**: Marks the item as "suppressed" in all future invocations of `/listings/`
+  * **Error Conditions**:
+    * No token was given (HTTP 401)
+    * No item with name `{{item-id}}` is stored in the session `{{session-id}}` (HTTP 404)
+    * The supplied token did not match the item's token (HTTP 401)
 
 ### /comments
 
@@ -79,13 +101,13 @@
   * **Description**: Returns a JSON array of the comments, where each comment has the form: `{ uuid: <string of a UUID>, comment: <string>, author: <string>, parent: <string|undefined>, time: <number of POSIX time milliseconds> }`.
   * **Error Conditions**: None
 
-### /names/{{session-id}}
+### /listings/{{session-id}}
 
   * **Method**: GET
   * **Parameters**:
     * `session-id`: The name of the session of interest (as received after POSTing to `/new-session`)
   * **Response Type**: `application/json`
-  * **Description**: Returns a JSON array of the names of the items in the session (as would be received after uploading the items with POSTs to `/uploads`)
+  * **Description**: Returns a JSON array of items in the format `{ subName: <name of the submitted item>, isSuppressed: <boolean of whether or not this item has been suppressed> }`
   * **Error Conditions**: None
 
 ### /data-lite
@@ -94,8 +116,9 @@
   * **Parameters**:
     * `session-id` (*required*): The name of the session containing the items of interest (as received after POSTing to `/new-session`)
     * `names` (*required*): A JSON array of the names of the items for which the lite data should be retrieved (as received after each was POSTed to `/uploads`)
+    * `token`: A string identifying the client
   * **Response Type**: `application/json`
-  * **Description**: Returns a JSON array of the items, where each item has the form: `{ uploadName: <string of 'item-id'>, base64Image: <string of uploaded 'image'>, metadata: <string of uploaded 'metadata'> }`
+  * **Description**: Returns a JSON array of the items, where each item has the form: `{ uploadName: <string of 'item-id'>, base64Image: <string of uploaded 'image'>, isOwner: <boolean of whether or not the token was non-empty and matched the token that the requested item was uploaded with>, metadata: <string of uploaded 'metadata'> }`
   * **Error Conditions**:
     * A required parameter is missing (HTTP 422)
     * `names` is not a valid JSON array (HTTP 422)
