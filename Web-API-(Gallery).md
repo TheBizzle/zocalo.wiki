@@ -85,6 +85,19 @@
 
 ### /uploads/{{session-id}}/{{item-id}}/{{token}}
 
+  * **Method**: GET
+  * **Parameters**:
+    * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
+    * `item-id`: The name of the item to be retrieved (as received after POSTing to `/uploads`)
+    * `token`: A UUID
+  * **Response Type**: `text/plain`
+  * **Description**: Returns the value that was supplied for `data` when `/uploads` was POSTed to  (provided that you have permission to view it, as designated by `token`)
+  * **Error Conditions**:
+    * You are not authorized to download that (HTTP 401)
+    * No item with name `{{item-id}}` is stored in the session `{{session-id}}` (HTTP 404)
+
+### /uploads/{{session-id}}/{{item-id}}/{{token}}
+
   * **Method**: DELETE
   * **Parameters**:
     * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
