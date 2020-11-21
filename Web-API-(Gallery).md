@@ -38,7 +38,7 @@
   * **Parameters**:
     * `session-id` (*required*): The name of the session that the item should be uploaded into (as received after POSTing to `/new-session`)
     * `image` (*required*): A base64-encoded image for the item **as a file, optionally GZipped**
-    * `token`: A string that should uniquely identify the client and get correlated with their submissions
+    * `token`: A UUID that should get correlated with the client's submissions
     * `metadata`: Lightweight data
     * `data` (*required*): Heavyweight data **as a file, optionally GZipped**
   * **Response Type**: `text/plain`
@@ -52,7 +52,7 @@
   * **Parameters**:
     * `session-id` (*required*): The name of the session that the item should be uploaded into (as received after POSTing to `/new-session`)
     * `image` (*required*): A base64-encoded image for the item
-    * `token`: A string that should uniquely identify the client and get correlated with their submissions
+    * `token`: A UUID that should get correlated with the client's submissions
     * `metadata`: Lightweight data
     * `data` (*required*): Heavyweight data
   * **Response Type**: `text/plain`
@@ -77,7 +77,7 @@
   * **Parameters**:
     * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
     * `item-id`: The name of the item to be retrieved (as received after POSTing to `/uploads`)
-    * `token`: A string identifying the client as an owner or moderator of the item in question
+    * `token`: A UUID identifying the client as an owner or moderator of the item in question
   * **Response Type**: `text/plain`
   * **Description**: Marks the item as "suppressed" in all future invocations of `/listings/`
   * **Error Conditions**:
@@ -136,7 +136,7 @@
   * **Parameters**:
     * `session-id` (*required*): The name of the session containing the items of interest (as received after POSTing to `/new-session`)
     * `names` (*required*): A JSON array of the names of the items for which the lite data should be retrieved (as received after each was POSTed to `/uploads`)
-    * `token` (*required*): A string identifying the client
+    * `token` (*required*): A UUID identifying the client
   * **Response Type**: `application/json`
   * **Description**: Returns a JSON array of the items, where each item has the form: `{ uploadName: <string of 'item-id'>, base64Image: <string of uploaded 'image'>, isOwner: <boolean of whether or not the token was non-empty and matched the token that the requested item was uploaded with>, canModerate: <boolean of whether or not the token matched that of the owner of the gallery, or true if isOwner is true>, metadata: <string of uploaded 'metadata'> }`
   * **Error Conditions**:
