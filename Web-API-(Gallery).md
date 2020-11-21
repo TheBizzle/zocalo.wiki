@@ -141,6 +141,14 @@
   * **Error Conditions**:
     * You are not authorized to read those submissions (HTTP 401)
 
+### /gallery-listings/{{token}}
+
+  * **Method**: GET
+  * **Parameters**:
+    * `token` (*required*): A UUID
+  * **Response Type**: `application/json`
+  * **Description**: Returns a JSON array of all galleries that `token` is registered as a moderator of, with each gallery taking the form `{ galleryName: <string>, isPrescreened: <boolean>, numWaiting: <number of entries awaiting pre-screening> }`
+  * **Error Conditions**: None
 
 ### /data-lite
 
