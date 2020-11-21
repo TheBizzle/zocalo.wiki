@@ -141,6 +141,7 @@
   * **Error Conditions**:
     * You are not authorized to read those submissions (HTTP 401)
 
+
 ### /data-lite
 
   * **Method**: POST
