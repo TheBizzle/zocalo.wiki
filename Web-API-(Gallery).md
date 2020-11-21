@@ -130,6 +130,17 @@
   * **Description**: Returns a JSON array of items in the format `{ subName: <name of the submitted item>, isSuppressed: <boolean of whether or not this item has been suppressed> }`
   * **Error Conditions**: None
 
+### /mod-listings/{{session-id}}/{{token}}
+
+  * **Method**: GET
+  * **Parameters**:
+    * `session-id`: The name of the session of interest (as received after POSTing to `/new-session`)
+    * `token`: A UUID identifying the client as a moderator of the session
+  * **Response Type**: `application/json`
+  * **Description**: Returns a JSON array of submission names
+  * **Error Conditions**:
+    * You are not authorized to read those submissions (HTTP 401)
+
 ### /data-lite
 
   * **Method**: POST
