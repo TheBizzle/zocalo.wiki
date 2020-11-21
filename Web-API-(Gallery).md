@@ -101,10 +101,38 @@
   * **Method**: DELETE
   * **Parameters**:
     * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
-    * `item-id`: The name of the item to be retrieved (as received after POSTing to `/uploads`)
+    * `item-id`: The name of the item to be suppressed (as received after POSTing to `/uploads`)
     * `token`: A UUID identifying the client as an owner or moderator of the item in question
   * **Response Type**: `text/plain`
   * **Description**: Marks the item as "suppressed" in all future invocations of `/listings/`
+  * **Error Conditions**:
+    * No token was given (HTTP 401)
+    * No item with name `{{item-id}}` is stored in the session `{{session-id}}` (HTTP 404)
+    * The supplied token did not match the item's token (HTTP 401)
+
+### /uploads/{{session-id}}/{{item-id}}/{{token}}/approve
+
+  * **Method**: POST
+  * **Parameters**:
+    * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
+    * `item-id`: The name of the item to be approved (as received after POSTing to `/uploads`)
+    * `token`: A UUID identifying the client as a moderator of the item in question
+  * **Response Type**: `text/plain`
+  * **Description**: Marks an item in a "pre-screened" gallery as approved for viewing by non-moderators in all future invocations of `/listings/`
+  * **Error Conditions**:
+    * No token was given (HTTP 401)
+    * No item with name `{{item-id}}` is stored in the session `{{session-id}}` (HTTP 404)
+    * The supplied token did not match the item's token (HTTP 401)
+
+### /uploads/{{session-id}}/{{item-id}}/{{token}}/reject
+
+  * **Method**: POST
+  * **Parameters**:
+    * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
+    * `item-id`: The name of the item to be rejected (as received after POSTing to `/uploads`)
+    * `token`: A UUID identifying the client as a moderator of the item in question
+  * **Response Type**: `text/plain`
+  * **Description**: Marks an item in a "pre-screened" gallery as rejected; it will be invisible to everyone in all queries, going forward
   * **Error Conditions**:
     * No token was given (HTTP 401)
     * No item with name `{{item-id}}` is stored in the session `{{session-id}}` (HTTP 404)
