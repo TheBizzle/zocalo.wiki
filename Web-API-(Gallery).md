@@ -16,6 +16,18 @@
   * **Description**: Automatically generates a semi-random name (of form `{{adjective}} {{animal}}`) for a session.  Starts a session with the generated name and responds with that name.
   * **Error Conditions**: None
 
+### /new-session/{{session-id}}/{{gets-prescreened}}/{{token}}
+
+  * **Method**: POST
+  * **Parameters**:
+    * `session-id` (*required*): The name of the session that this being created
+    * `gets-prescreened` (*required*): A boolean of whether or not this gallery should be pre-screened by a moderator
+    * `token` (*required*): The moderator's UUID
+  * **Response Type**: `text/plain`
+  * **Description**: Initializes a session with the name given by `session-id`, configuring it for pre-screening if `gets-prescreened` is `true`, and requiring to receive the same value for `token` in future privileged operations upon the session.
+  * **Error Conditions**:
+    * A session with that name already exists (HTTP 409)
+
 ### /moderator-token
 
   * **Method**: GET
