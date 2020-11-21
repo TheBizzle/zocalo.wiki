@@ -16,6 +16,14 @@
   * **Description**: Automatically generates a semi-random name (of form `{{adjective}} {{animal}}`) for a session.  Starts a session with the generated name and responds with that name.
   * **Error Conditions**: None
 
+### /moderator-token
+
+  * **Method**: GET
+  * **Parameters**: None
+  * **Response Type**: `text/plain`
+  * **Description**: Responds with a UUID that can be used as an identifying token in future requests.
+  * **Error Conditions**: None
+
 ### /uploader-token
 
   * **Method**: GET
@@ -69,7 +77,7 @@
   * **Parameters**:
     * `session-id`: The name of the session that contains the item of interest (as received after POSTing to `/new-session`)
     * `item-id`: The name of the item to be retrieved (as received after POSTing to `/uploads`)
-    * `token`: A string identifying the client as the owner of the item in question
+    * `token`: A string identifying the client as an owner or moderator of the item in question
   * **Response Type**: `text/plain`
   * **Description**: Marks the item as "suppressed" in all future invocations of `/listings/`
   * **Error Conditions**:
@@ -116,10 +124,21 @@
   * **Parameters**:
     * `session-id` (*required*): The name of the session containing the items of interest (as received after POSTing to `/new-session`)
     * `names` (*required*): A JSON array of the names of the items for which the lite data should be retrieved (as received after each was POSTed to `/uploads`)
-    * `token`: A string identifying the client
   * **Response Type**: `application/json`
-  * **Description**: Returns a JSON array of the items, where each item has the form: `{ uploadName: <string of 'item-id'>, base64Image: <string of uploaded 'image'>, isOwner: <boolean of whether or not the token was non-empty and matched the token that the requested item was uploaded with>, metadata: <string of uploaded 'metadata'> }`
+  * **Description**: Returns a JSON array of the items, where each item has the form: `{ uploadName: <string of 'item-id'>, base64Image: <string of uploaded 'image'>, isOwner: false, canModerate: false, metadata: <string of uploaded 'metadata'> }`
   * **Error Conditions**:
     * A required parameter is missing (HTTP 422)
     * `names` is not a valid JSON array (HTTP 422)
 
+### /data-lite/{{token}}
+
+  * **Method**: POST
+  * **Parameters**:
+    * `session-id` (*required*): The name of the session containing the items of interest (as received after POSTing to `/new-session`)
+    * `names` (*required*): A JSON array of the names of the items for which the lite data should be retrieved (as received after each was POSTed to `/uploads`)
+    * `token` (*required*): A string identifying the client
+  * **Response Type**: `application/json`
+  * **Description**: Returns a JSON array of the items, where each item has the form: `{ uploadName: <string of 'item-id'>, base64Image: <string of uploaded 'image'>, isOwner: <boolean of whether or not the token was non-empty and matched the token that the requested item was uploaded with>, canModerate: <boolean of whether or not the token matched that of the owner of the gallery, or true if isOwner is true>, metadata: <string of uploaded 'metadata'> }`
+  * **Error Conditions**:
+    * A required parameter is missing (HTTP 422)
+    * `names` is not a valid JSON array (HTTP 422)
