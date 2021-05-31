@@ -171,6 +171,15 @@
   * **Description**: Returns a JSON array of items in the format `{ subName: <name of the submitted item>, isSuppressed: <boolean of whether or not this item has been suppressed> }`
   * **Error Conditions**: None
 
+### /listings/{{session-id}}/exists
+
+  * **Method**: GET
+  * **Parameters**:
+    * `session-id`: The name of the session of interest (as received after POSTing to `/new-session`)
+  * **Response Type**: `application/json`
+  * **Description**: Returns `true` if that session exists, and `false` if it does not
+  * **Error Conditions**: None
+
 ### /mod-listings/{{session-id}}/{{token}}
 
   * **Method**: GET
