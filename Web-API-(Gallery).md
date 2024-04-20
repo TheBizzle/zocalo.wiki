@@ -1,3 +1,23 @@
+## API Version: v1.2.0
+
+### /api/public/version
+
+  * **Method**: GET
+  * **Parameters**: None
+  * **Response Type**: `text/plain`
+  * **Description**: Responds with the value of the current API version ("1.2.0" at the time of writing)
+  * **Error Conditions**: None
+
+### /api/public/galleries/{{session-id}}/template-name
+
+  * **Method**: GET
+  * **Parameters**:
+    * `session-id` (*required*): The name of the session whose template name is sought
+  * **Response Type**: `text/plain`
+  * **Description**: Responds with the name of template associated with the session with the name given by `session-id`
+  * **Error Conditions**:
+    * No session with the name given by `{{session-id}}` exists (HTTP 404)
+
 ### /echo/{{param}}
 
   * **Method**: POST
@@ -8,23 +28,26 @@
   * **Error Conditions**:
     * There is no parameter whose name matches the value of `param` (HTTP 422)
 
-### /new-session
-
-  * **Method**: POST
-  * **Parameters**: None
-  * **Response Type**: `text/plain`
-  * **Description**: Automatically generates a semi-random name (of form `{{adjective}} {{animal}}`) for a session.  Starts a session with the generated name and responds with that name.
-  * **Error Conditions**: None
-
-### /new-session/{{session-id}}/{{gets-prescreened}}/{{token}}
+### /new-session/{{template-name}}
 
   * **Method**: POST
   * **Parameters**:
+    * `template-name` (*required*): The name of the template that is intended to be used with this session
+  * **Response Type**: `text/plain`
+  * **Description**: Automatically generates a semi-random name (of form `{{adjective}} {{animal}}`) for a session.  Starts a session with the generated name and responds with that name.  Links the session to the template given by `template`, for future use.
+  * **Error Conditions**: None
+
+### /new-session/{{template}}/{{session-id}}
+
+  * **Method**: POST
+  * **Parameters**:
+    * `template` (*required*): The name of the template that is intended to be used with this session
     * `session-id` (*required*): The name of the session that this being created
     * `gets-prescreened` (*required*): A boolean of whether or not this gallery should be pre-screened by a moderator
     * `token` (*required*): The moderator's UUID
+    * `config`: The starter configuration for this session **as a file, optionally GZipped**
   * **Response Type**: `text/plain`
-  * **Description**: Initializes a session with the name given by `session-id`, configuring it for pre-screening if `gets-prescreened` is `true`, and requiring to receive the same value for `token` in future privileged operations upon the session.
+  * **Description**: Initializes a session with the name given by `session-id`, configuring it for pre-screening if `gets-prescreened` is `true`, and requiring to receive the same value for `token` in future privileged operations upon the session.  Links the session to the template given by `template` and the starter configuration given by `config`, for future use.
   * **Error Conditions**:
     * A session with that name already exists (HTTP 409)
 
@@ -57,6 +80,17 @@
   * **Description**: Stores the supplied information in the database for retrieval later (see `/uploads/{{session-id}}/{{item-id}}`).  Responds with the name that is automatically generated for the uploaded item.  Differs from `/uploads` only in that the `data` and `image` are files.  If no token (or only a blank token) is provided, certain operations will be unavailable for the uploaded work (e.g. suppression).
   * **Error Conditions**:
     * A required parameter is missing (HTTP 422)
+
+### /starter-config/:session-id
+
+  * **Method**: GET
+  * **Parameters**:
+    * `session-id` (*required*): The name of the session that containing the sought-after starter config
+  * **Response Type**: `text/plain`
+  * **Description**: Responds with the starter configuration text associated with the session with the name given by `session-id`
+  * **Error Conditions**:
+    * No session with the name given by `{{session-id}}` exists (HTTP 404)
+    * No starter config has been stored for the session `{{session-id}}` (HTTP 404)
 
 ### /uploads
 
