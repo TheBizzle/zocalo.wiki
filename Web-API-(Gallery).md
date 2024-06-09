@@ -231,7 +231,7 @@
   * **Parameters**:
     * `token` (*required*): A UUID
   * **Response Type**: `application/json`
-  * **Description**: Returns a JSON array of all galleries that `token` is registered as a moderator of, with each gallery taking the form `{ galleryName: <string>, isPrescreened: <boolean>, numWaiting: <number of entries awaiting pre-screening> }`
+  * **Description**: Returns a JSON array of all galleries that `token` is registered as a moderator of, with each gallery taking the form `{ galleryName: <string>, template: <string, name of gallery type>, description: <string>, isPrescreened: <boolean>, numWaiting: <number of entries awaiting pre-screening>, numApproved: <number of publicly-visible entries>, creationTime: <POSIX timestamp of when this gallery was made>, lastSubTime: <POSIX timestamp of when this gallery's last submission came in> }`
   * **Error Conditions**: None
 
 ### /data-lite
