@@ -1,4 +1,4 @@
-## API Version: v1.2.0
+## API Version: v1.2.0 (Pre-2026)
 
 ### /api/public/version
 
